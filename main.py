@@ -3,12 +3,16 @@
 
 Entry for make.fun's "Your Houseplant's One-Line Review of You" bounty.
 It writes the plant's verdict on its owner to /output/entry.txt.
+
+The review must be a single line of 1-199 characters (competition rule),
+so the program refuses to write anything outside that range.
 """
 
 from pathlib import Path
 
 LINE = "Forget me for a month, flood me in a panic, then Google 'why is my plant sad' at 2 a.m. I am not sad. I am drowning—and you are the weather."
 
+MAX_LENGTH = 199
 DEFAULT_OUTPUT = Path("/output/entry.txt")
 LOCAL_OUTPUT = Path(__file__).resolve().parent / "output" / "entry.txt"
 
@@ -23,6 +27,8 @@ def pick_output() -> Path:
 
 
 def main() -> int:
+    if not 1 <= len(LINE) <= MAX_LENGTH:
+        raise ValueError(f"entry must be 1-{MAX_LENGTH} characters, got {len(LINE)}")
     target = pick_output()
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(LINE, encoding="utf-8")
